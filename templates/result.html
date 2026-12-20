@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analysis Report</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #60a5fa;
+            text-align: center;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 22px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        h2 {
+            color: #60a5fa;
+            font-size: 20px;
+        }
+
+        p,
+        li {
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        .score {
+            font-size: 38px;
+            font-weight: bold;
+            color: #4ade80;
+        }
+
+        .back {
+            display: inline-block;
+            margin: 15px 0;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .meta {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Resume Analysis Report</h1>
+
+        <div class="card">
+            <h2>Candidate Details</h2>
+
+            <p><strong>Candidate:</strong>
+                {{ analysis.candidate_name }}</p>
+
+            <p><strong>Target Role:</strong>
+                {{ job_role }}</p>
+
+            <p><strong>Resume:</strong>
+                {{ resume_filename }}</p>
+
+            <p><strong>Candidate ID:</strong>
+                {{ candidate_id }}</p>
+
+            <p class="meta">
+                Retrieved resume chunks: {{ retrieved_chunks }}
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Job Match Percentage</h2>
+
+            <div class="score">
+                {{ analysis.job_match_percentage }}%
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Professional Summary</h2>
+            <p>{{ analysis.professional_summary }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Technical Skills</h2>
+            <ul>
+                {% for skill in analysis.technical_skills %}
+                <li>{{ skill }}</li>
+                {% else %}
+                <li>No technical skills identified.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Soft Skills</h2>
+            <ul>
+                {% for skill in analysis.soft_skills %}
+                <li>{{ skill }}</li>
+                {% else %}
+                <li>No soft skills identified.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Missing Skills</h2>
+            <ul>
+                {% for skill in analysis.missing_skills %}
+                <li>{{ skill }}</li>
+                {% else %}
+                <li>No missing skills identified.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Strengths</h2>
+            <ul>
+                {% for item in analysis.strengths %}
+                <li>{{ item }}</li>
+                {% else %}
+                <li>No strengths identified.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Weaknesses</h2>
+            <ul>
+                {% for item in analysis.weaknesses %}
+                <li>{{ item }}</li>
+                {% else %}
+                <li>No weaknesses identified.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Improvement Suggestions</h2>
+            <ul>
+                {% for item in analysis.improvement_suggestions %}
+                <li>{{ item }}</li>
+                {% else %}
+                <li>No suggestions available.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Recommended Projects</h2>
+            <ul>
+                {% for item in analysis.recommended_projects %}
+                <li>{{ item }}</li>
+                {% else %}
+                <li>No projects recommended.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Final Feedback</h2>
+            <p>{{ analysis.final_feedback }}</p>
+        </div>
+
+        <a href="/" class="back">Analyze Another Resume</a>
+
+    </div>
+
+</body>
+
+</html>
